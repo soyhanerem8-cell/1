@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bitki Doktoru - Yaprak Fotoğrafından Bitki Hastalığı Tespiti</title>
+<meta name="description" content="Bitki Doktoru: Yaprağın fotoğrafını çek, bitkiyi ve hastalığı öğren, ne yapman gerektiğini gör. Domates, patates, biber ve daha fazlası için hastalık rehberi.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta property="og:title" content="Bitki Doktoru">
+<meta property="og:description" content="Yaprak fotoğrafından bitki hastalığı tespiti ve çözüm önerileri.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/favicon.svg">
+<meta name="theme-color" content="#2f7d3b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Bitki Doktoru","alternateName":"bitki doktoru","inLanguage":"tr"}</script>
+<style>
+:root{--bg:#f4f8f2;--card:#fff;--text:#1d2b1f;--muted:#5d6e60;--accent:#2f7d3b;--accent-t:#fff;--border:#d9e5d6;--ok:#2f7d3b;--warn:#b26a00;--bad:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a14;--card:#1b261d;--text:#e6efe6;--muted:#9bb09d;--accent:#5cc06b;--accent-t:#0e1a10;--border:#2c3b2f;--ok:#5cc06b;--warn:#e6a23c;--bad:#ff8a80}}
+:root[data-theme="dark"]{--bg:#121a14;--card:#1b261d;--text:#e6efe6;--muted:#9bb09d;--accent:#5cc06b;--accent-t:#0e1a10;--border:#2c3b2f;--ok:#5cc06b;--warn:#e6a23c;--bad:#ff8a80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+h1{font-size:1.5rem;margin:0}
+.who{font-size:.9rem;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab{flex:1;padding:11px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font:inherit;font-weight:600;cursor:pointer}
+.tab.on{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.col h2.t{font-size:1.1rem;margin:0 0 10px}
+@media (max-width:859px){.layout{grid-template-columns:minmax(0,1fr)}body[data-tab="scan"] #guide,body[data-tab="guide"] #scan{display:none}}
+@media (min-width:860px){.tabs{display:none}#scan{position:sticky;top:12px}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px}
+.preview{width:100%;aspect-ratio:4/3;border-radius:12px;background:var(--bg);border:1px dashed var(--border);display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;overflow:hidden;padding:8px}
+.preview img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btn{display:block;text-align:center;padding:13px 10px;border-radius:12px;font-weight:600;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--accent-t)}
+.btn.alt{background:transparent;color:var(--accent)}
+input[type=file]{display:none}
+.tips{font-size:.9rem;color:var(--muted);margin:12px 0 0}
+.status{color:var(--muted);text-align:center;padding:6px 0}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:s 1s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes s{to{transform:rotate(360deg)}}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.85rem;font-weight:600;border:1px solid currentColor}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+h2{font-size:1.25rem;margin:6px 0 2px}h3{font-size:1rem;margin:14px 0 4px}
+ul{margin:4px 0 0;padding-left:20px}
+.latin{color:var(--muted);font-style:italic;margin:0 0 8px}
+.disc{font-size:.85rem;color:var(--muted)}
+input[type=search]{width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font:inherit;margin-bottom:10px}
+details{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600}
+summary small{display:block;color:var(--muted);font-weight:400}
+.gate{max-width:420px;margin:12vh auto;text-align:center}
+.gate .btn{display:inline-block;margin-top:14px;text-decoration:none}
+.logo{width:38px;height:38px}</style>
+</head>
+<body data-tab="scan">
+<div class="wrap">
+  <div id="app">
+    <header><h1 style="display:flex;align-items:center;gap:10px"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="37" r="24" fill="#e53935"/><ellipse cx="22" cy="28" rx="7" ry="4" fill="#fff" opacity=".35" transform="rotate(-30 22 28)"/><path d="M32 17 L37 25 L46 21 L41 29 L50 33 L40 34 L32 29 L24 34 L14 33 L23 29 L18 21 L27 25 Z" fill="#43a047"/><rect x="30" y="8" width="4" height="11" rx="2" fill="#2e7d32"/></svg>Bitki Doktoru</h1></header>
+    <div class="tabs">
+      <button class="tab on" data-t="scan">📷 Tara</button>
+      <button class="tab" data-t="guide">📖 Örnekler ve çözümler</button>
+    </div>
+    <div class="layout">
+      <section class="col" id="scan">
+        <h2 class="t">📷 Tara</h2>
+        <div class="card">
+          <div class="preview" id="preview">Henüz fotoğraf yok</div>
+          <div class="btns">
+            <label class="btn">📷 Fotoğraf çek<input type="file" id="cam" accept="image/*" capture="environment"></label>
+            <label class="btn alt">🖼️ Galeriden seç<input type="file" id="gal" accept="image/*"></label>
+          </div>
+          <p class="tips">İpucu: Yaprağı yakından, iyi ışıkta ve tek başına çek. Hastalıklı kısım net görünsün.</p>
+        </div>
+        <div id="status" class="status" hidden></div>
+        <div id="result" class="card" hidden></div>
+      </section>
+      <section class="col" id="guide">
+        <h2 class="t">📖 Örnekler ve çözümler</h2>
+        <input type="search" id="q" placeholder="Hastalık veya bitki ara (örn. domates, külleme)">
+        <div id="list"></div>
+        <p class="disc">Sonuçlar ve öneriler genel bilgidir. İlaç seçimi ve doz için ziraat mühendisine veya yerel ziraat müdürlüğüne danış.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const GUIDE = [
+ {ad:"Geç yanıklık (Mildiyö)",b:"Domates, patates",s:"Yapraklarda sulu, koyu yeşil-kahverengi lekeler; altında beyaz küf. Serin ve nemli havada çok hızlı yayılır.",c:["Hasta bitkileri hemen sök, poşetle uzaklaştır; kompost yapma.","Yaprakları ıslatmadan, sabah erken ve damla sulama ile sula.","Yayılmışsa ziraat uzmanına danışıp uygun fungisit programı yap."],o:"Dayanıklı çeşit seç, bitkiler arası mesafeyi koru, ürün münavebesi uygula."},
+ {ad:"Erken yanıklık (Alternaria)",b:"Domates, patates",s:"Alt yapraklarda halka şeklinde, hedef tahtası görünümünde kahverengi lekeler.",c:["Alt ve hasta yaprakları kes.","Bitki dibini malçla, toprak sıçramasını önle.","Gerekirse uygun fungisit için danış."],o:"Dengeli gübreleme yap, bitki artıklarını sezon sonu temizle."},
+ {ad:"Külleme",b:"Kabak, salatalık, asma, elma, kiraz",s:"Yaprak üstünde beyaz, un serpilmiş gibi tozlu tabaka.",c:["Etkilenen yaprakları kes.","Havalandırmayı artır, sık dikimi seyrelt.","Kükürt bazlı veya uygun fungisit için danış."],o:"Aşırı azotlu gübreden kaçın, güneşli ve havadar yer seç."},
+ {ad:"Yaprak biti",b:"Birçok bitki",s:"Yaprak altında küçük yeşil/siyah böcekler, yapışkan bal özü, kıvrılan yapraklar.",c:["Güçlü su fışkırtmasıyla yıka.","Sabunlu su (az miktarda) püskürt.","Uğur böceği gibi doğal düşmanları koru."],o:"Karıncaları kontrol et, bitkileri düzenli gözle."},
+ {ad:"Kırmızı örümcek (akar)",b:"Domates, fasulye, çilek",s:"Yaprakta sarı noktalar, altında ince ağ, kuru ve sıcak havada artış.",c:["Yaprak altlarını suyla yıka.","Ortam nemini artır.","Ağır istilada akarisit için ziraat uzmanına danış."],o:"Bitkiyi susuz bırakma, tozlu ortamdan kaçın."},
+ {ad:"Mozaik virüsü",b:"Domates, biber, salatalık",s:"Yaprakta açık-koyu yeşil mozaik desen, burulma, cüce kalma.",c:["Tedavisi yok: hasta bitkiyi sök.","Ellerini ve aletlerini iyice temizle.","Yaprak bitlerini kontrol altında tut."],o:"Sertifikalı fide kullan."},
+ {ad:"Pas hastalığı",b:"Mısır, fasulye, buğday, elma",s:"Yaprakta turuncu-kahverengi toz gibi kabarcıklar.",c:["Ağır etkilenen yaprakları uzaklaştır.","Yoğunsa fungisit için danış."],o:"Dayanıklı çeşit seç, bitki artıklarını temizle."},
+ {ad:"Bakteriyel leke",b:"Domates, biber, şeftali",s:"Yaprak ve meyvede küçük, koyu, yağlı görünümlü lekeler.",c:["Hasta kısımları uzaklaştır.","Üstten sulamayı bırak, aletleri temizle.","Bakır içerikli ürünler için danış."],o:"Sağlıklı tohum/fide kullan, ürün münavebesi yap."},
+ {ad:"Demir/azot eksikliği (kloroz)",b:"Birçok bitki",s:"Yapraklar sararır: damarlar yeşil kalıyorsa demir, tüm yaprak soluksa azot eksikliği olabilir.",c:["Toprak ve sulama suyunun pH’ını kontrol et.","Eksik besin için uygun gübre veya şelatlı demir kullan (etiketteki dozu uygula).","Fazla sulamayı bırak, drenajı düzelt."],o:"Düzenli, dengeli gübreleme yap."},
+ {ad:"Kök çürüklüğü",b:"Saksı bitkileri, domates, biber",s:"Bitki soluyor, kök boğazı kararıyor, toprak sürekli ıslak.",c:["Sulamayı azalt, drenajı iyileştir.","Saksıdaysa taze toprağa al, çürük kökleri kes.","Ağır durumda bitkiyi sökmek gerekebilir."],o:"Suyun durduğu kaplardan kaçın, havalı toprak kullan."}
+];
+function el(t,x,c){const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
+function list(a){const u=el("ul");(a||[]).forEach(i=>u.appendChild(el("li",String(i))));return u}
+function drawGuide(f){
+  const L=$("list");L.innerHTML="";f=(f||"").toLowerCase();
+  GUIDE.filter(g=>(g.ad+" "+g.b+" "+g.s).toLowerCase().includes(f)).forEach(g=>{
+    const d=el("details"),s=el("summary",g.ad);s.appendChild(el("small",g.b));d.appendChild(s);
+    d.appendChild(el("h3","Belirtiler"));d.appendChild(el("p",g.s));
+    d.appendChild(el("h3","Çözüm"));d.appendChild(list(g.c));
+    d.appendChild(el("h3","Önlem"));d.appendChild(el("p",g.o));L.appendChild(d);
+  });
+  if(!L.children.length)L.appendChild(el("p","Sonuç bulunamadı.","disc"));
+}
+$("q").addEventListener("input",e=>drawGuide(e.target.value));
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
+  document.body.dataset.tab=b.dataset.t;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));
+}));
+drawGuide("");
+
+const PROMPT="Sen deneyimli bir ziraat mühendisisin. Ekteki fotoğrafı incele. Fotoğraf bir bitkiyse bitkiyi tanı, hastalık, zararlı veya besin eksikliği olup olmadığını değerlendir. "+
+"Yanıtı YALNIZCA geçerli JSON olarak ver (kod bloğu veya açıklama ekleme), tüm metinler Türkçe olsun. Şema: "+
+'{"gecerli":boolean,"bitki":string,"bilimsel_ad":string,"saglikli":boolean,"hastalik":string veya null,"guven":"düşük"|"orta"|"yüksek","belirtiler":string (1-2 cümle),"mudahale":[string] (3-5 somut adım, kimyasal için doz verme, ziraat uzmanına yönlendir),"onleme":[string] (2-3 madde),"aciliyet":"düşük"|"orta"|"yüksek","not":string}. '+
+"Emin değilsen guven alanını düşük yap ve notta daha iyi fotoğraf için ne yapılacağını yaz. Fotoğrafta bitki yoksa gecerli false ver ve notta nedenini söyle.";
+
+function shrink(file,max=1024){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+    c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{b?res({blob:b,url:c.toDataURL("image/jpeg",.8)}):rej(new Error("Görüntü işlenemedi"));URL.revokeObjectURL(u)},"image/jpeg",.85)};
+  im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("Fotoğraf açılamadı"))};im.src=u})}
+function setStatus(m,busy){const s=$("status");s.hidden=!m;s.textContent="";if(busy)s.appendChild(el("span",null,"spin"));if(m)s.appendChild(document.createTextNode(m))}
+function render(d){
+  const r=$("result");r.innerHTML="";r.hidden=false;
+  if(!d.gecerli){r.appendChild(el("h2","Bitki bulunamadı"));r.appendChild(el("p",d.not||"Fotoğrafta incelenebilir bir bitki göremedim."));return}
+  r.appendChild(el("h2",d.bitki||"Bilinmeyen bitki"));if(d.bilimsel_ad)r.appendChild(el("p",d.bilimsel_ad,"latin"));
+  const cls=d.saglikli?"ok":(d.aciliyet==="yüksek"?"bad":"warn");
+  r.appendChild(el("span",d.saglikli?"Sağlıklı görünüyor":"Hastalık: "+(d.hastalik||"belirsiz"),"badge "+cls));r.appendChild(el("span"," Güven: "+(d.guven||"?"),"disc"));
+  if(d.belirtiler){r.appendChild(el("h3","Gördüklerim"));r.appendChild(el("p",d.belirtiler))}
+  if(d.mudahale&&d.mudahale.length){r.appendChild(el("h3",d.saglikli?"Bakım önerileri":"Ne yapmalı?"));r.appendChild(list(d.mudahale))}
+  if(d.onleme&&d.onleme.length){r.appendChild(el("h3","Tekrarını önlemek için"));r.appendChild(list(d.onleme))}
+  if(!d.saglikli&&d.aciliyet)r.appendChild(el("p","Aciliyet: "+d.aciliyet,"disc"));if(d.not)r.appendChild(el("p",d.not,"disc"));
+}
+async function analyze(file){
+  if(!file)return;$("result").hidden=true;let sh;
+  try{sh=await shrink(file)}catch(e){setStatus(e.message);return}
+  const p=$("preview");p.innerHTML="";const im=document.createElement("img");im.src=sh.url;im.alt="Seçilen fotoğraf";p.appendChild(im);
+  setStatus("Fotoğraf inceleniyor…",true);
+  try{
+    const r=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({image:sh.url.split(",")[1]})});
+    if(r.status===429)throw {code:"rate_limited"};
+    if(!r.ok)throw new Error("hata");
+    const data=await r.json();setStatus("");render(data);
+  }catch(e){
+    if(e&&e.code==="not_granted")setStatus("Analiz için izin vermen gerekiyor. Sayfayı yenileyip izni onayla.");
+    else if(e&&e.code==="rate_limited")setStatus("Çok fazla istek yapıldı, biraz bekleyip tekrar dene.");
+    else setStatus("Sonuç okunamadı. Daha net bir fotoğrafla tekrar dene.");
+  }
+}
+["cam","gal"].forEach(id=>$(id).addEventListener("change",ev=>{analyze(ev.target.files[0]);ev.target.value=""}));
+
+
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+BITKI DOKTORU - YAYINA ALMA
+
+1) github.com'da ucretsiz hesap ac, "New repository" ile bos bir depo olustur,
+   bu klasorun icindeki TUM dosyalari "Upload files" ile yukle.
+2) netlify.com'da GitHub ile giris yap > Add new site > Import from Git > depoyu sec > Deploy.
+3) Site settings > Environment variables > ANTHROPIC_API_KEY adiyla
+   console.anthropic.com'dan aldigin API anahtarini ekle, sonra yeniden deploy et.
+4) Site settings > Domain management'tan adresi "bitkidoktoru" yap
+   (bitkidoktoru.netlify.app). Alinmissa baska bir ad dene.
+5) robots.txt ve sitemap.xml icindeki ALAN-ADIN.netlify.app yerine gercek adresini yaz, tekrar yukle.
+6) search.google.com/search-console'da siteyi ekle, sitemap.xml'i gonder.
+   Google'in siteyi listelemesi birkac gun-hafta surer.
+7) Anthropic konsolunda aylik harcama limiti koy (herkes kullanabilecegi icin).
